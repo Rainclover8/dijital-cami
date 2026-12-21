@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dijital Cami · WebXR</title>
+<meta name="description" content="Meta Quest ve bilgisayar için WebXR dijital cami: abdest ve namazı dört mezhebe göre adım adım öğren, kıble yönünü ve namaz vakitlerini gör, uzaktaki arkadaşlarınla çevrimiçi cemaat ol.">
+<meta name="theme-color" content="#0a201b">
+<meta property="og:title" content="Dijital Cami">
+<meta property="og:description" content="Sanal camide abdest ve namaz öğren, kıbleyi bul, çevrimiçi cemaatle birlikte kıl.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230a201b'/%3E%3Cpath d='M50 18c-16 10-24 22-24 34h48c0-12-8-24-24-34z' fill='%23d4a24c'/%3E%3Crect x='24' y='52' width='52' height='30' fill='%23d4a24c'/%3E%3Crect x='44' y='62' width='12' height='20' rx='6' fill='%230a201b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; overflow: hidden; background: #0a201b; font-family: system-ui, sans-serif; }
+  #yukleniyor { position: fixed; inset: 0; display: grid; place-items: center; color: #fde68a; font: 600 20px system-ui; background: #0a201b; z-index: 30; transition: opacity .6s; }
+  #yardim { position: fixed; left: 10px; top: 10px; color: #f1f5f9; background: rgba(10,32,27,.88); padding: 8px 12px; border-radius: 12px;
+           font-size: 13px; line-height: 1.6; max-width: min(330px, calc(100vw - 40px)); border: 1px solid rgba(212,162,76,.5); z-index: 5; }
+  #yardim summary { cursor: pointer; font-weight: 700; color: #fde68a; list-style: none; }
+  #yardim summary::before { content: '▸ '; } #yardim[open] summary::before { content: '▾ '; }
+  #yardim label { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+  #yardim input, #yardim select { flex: 1; background: #0f2f27; color: #fff; border: 1px solid #335c50; border-radius: 6px; padding: 4px 6px; font: inherit; }
+  #yardim button { background: #0f766e; color: #fff; border: 0; border-radius: 6px; padding: 5px 10px; cursor: pointer; font: inherit; font-weight: 600; margin-top: 6px; }
+  #yardim a { color: #5eead4; }
+  #yardim .kucuk { color: #94a3b8; font-size: 12px; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="yukleniyor">Dijital Cami hazırlanıyor…</div>
+<details id="yardim" open><summary>Dijital Cami · Yardım</summary>
+<b>Quest:</b> ENTER VR · tetik = seç · zemine tetik = ışınlan · sol çubuk = yürü · sağ çubuk = dön · B/Y = menü · A/X = sonraki adım<br>
+<b>Bilgisayar:</b> sürükle = bak · WASD = yürü · zemine tıkla = ışınlan · M = menü · ←/→ = adım · R = tekrar oku<br>
+<label>Takma ad <input id="ad" maxlength="24" autocomplete="nickname"></label>
+<label>Şehir <select id="sehir"></select></label>
+<button id="menuBtn">Menüyü aç</button> <button id="konumBtn">Konumumla kıbleyi bul</button>
+<div class="kucuk">Kıble ve vakitler cihazında hesaplanır; konumun gönderilmez. Konum iznini VR'a girmeden önce vermen gerekir.</div>
+</details>
+<script type="module">
+  const kapat = () => { const y = document.getElementById('yukleniyor'); if (y) { y.style.opacity = 0; setTimeout(() => y.remove(), 700); } };
+  import('./js/main.js').then(kapat, e => { document.getElementById('yukleniyor').textContent = 'Yüklenemedi: ' + e.message; console.error(e); });
+  setTimeout(() => { const d = document.getElementById('yardim'); if (d) d.open = false; }, 12000);
+</script>
+</body>
+</html>

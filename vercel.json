@@ -1,0 +1,3 @@
+{
+  "headers": [{ "source": "/(.*)", "headers": [{ "key": "Permissions-Policy", "value": "xr-spatial-tracking=(self), geolocation=(self)" }] }]
+}
