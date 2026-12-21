@@ -1,6 +1,9 @@
 # Dijital Cami
 
-Meta Quest ve bilgisayar için WebXR ile yapılmış bir sanal cami. Derleme adımı yok; Three.js 0.170 doğrudan CDN'den yüklenir.
+Meta Quest ve bilgisayar için WebXR ile yapılmış bir sanal cami.
+
+**Canlı:** https://dijital-cami.vercel.app · **Kaynak kod:** https://github.com/Rainclover8/dijital-cami
+ Derleme adımı yok; Three.js 0.170 doğrudan CDN'den yüklenir.
 
 ## Neler var
 
