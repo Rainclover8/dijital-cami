@@ -1,11 +1,13 @@
 {
   "name": "dijital-cami",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "description": "Meta Quest için WebXR Dijital Cami: abdest ve namaz eğitimi, kıble, vakitler, çevrimiçi cemaat",
   "scripts": {
-    "dev": "node dev-server.mjs"
+    "dev": "node dev-server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "ses": "node araclar/ses-uret.mjs"
   },
   "dependencies": {
     "redis": "^4.7.0",

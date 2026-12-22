@@ -9,7 +9,7 @@ import { attach } from './lib/relay.js';
 
 const KOK = path.dirname(fileURLToPath(import.meta.url));
 const PORT = +process.env.PORT || 5173;
-const TIP = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png' };
+const TIP = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.m4a': 'audio/mp4' };
 
 const server = http.createServer(async (req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
@@ -17,7 +17,9 @@ const server = http.createServer(async (req, res) => {
   const dosya = path.join(KOK, path.normalize(p));
   if (!dosya.startsWith(KOK) || p.startsWith('/api/') || p.includes('/node_modules/')) { res.writeHead(404); return res.end(); }
   try {
-    const veri = await fs.readFile(dosya);
+    let veri = await fs.readFile(dosya);
+    // ?iwer=1 : Quest 3 öykünücüsü (yalnızca yerel deneme)
+    if (dosya.endsWith('index.html') && new URL(req.url, 'http://x').searchParams.has('iwer')) veri = veri.toString().replace('<script type="importmap">', '<script src="https://unpkg.com/iwer@2.9.2/build/iwer.min.js"></script><script>window.xrd=new IWER.XRDevice(IWER.metaQuest3);xrd.installRuntime({forceInstall:true})</script>\n<script type="importmap">');
     res.writeHead(200, { 'content-type': TIP[path.extname(dosya)] || 'application/octet-stream', 'cache-control': 'no-store', 'permissions-policy': 'xr-spatial-tracking=(self), geolocation=(self)' });
     res.end(veri);
   } catch (e) { res.writeHead(404); res.end('Bulunamadı'); }

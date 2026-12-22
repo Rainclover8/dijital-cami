@@ -1,12 +1,9 @@
 // =====================================================================
 //  DİJİTAL CAMİ · Dini içerik
-//  Temel kaynaklar (KAYNAKLAR listesinde de var):
-//   - Diyanet İşleri Başkanlığı, İlmihal I: İman ve İbadetler (Hanefî ağırlıklı, mezhep farklarını da verir)
-//   - Diyanet İşleri Başkanlığı, Namaz Hocası / Abdest ve Namaz rehberleri
-//   - Abdurrahman el-Cezîrî, el-Fıkh ale'l-Mezâhibi'l-Erbaa (dört mezhebin karşılaştırması)
-//   - Vehbe ez-Zuhaylî, el-Fıkhu'l-İslâmî ve Edilletüh
-//  Mezhep notları özettir. Ayrıntı ve özel durumlar için ilmihale veya
-//  Diyanet'in Alo Fetva 190 hattına başvurulmalıdır.
+//  Fâtiha, İhlâs ve Bakara 201 metinleri yayımlanmış mushaf metniyle
+//  (alquran.cloud, quran-simple) harf harf karşılaştırıldı.
+//  Mezhep notları özettir ve bir ilim ehlince gözden geçirilmelidir.
+//  Ayrıntı için ilmihale ya da Diyanet Alo Fetva 190 hattına başvurulur.
 // =====================================================================
 
 export const MEZHEPLER = [
@@ -76,6 +73,24 @@ export const METIN = {
     ok: 'Rabbenâ âtinâ fid-dünyâ haseneten ve fil-âhireti haseneten ve kınâ azâben-nâr.',
     meal: 'Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru.',
   },
+  veccehtu: {
+    ad: 'Veccehtü (Şâfiî istiftah duası, baş kısmı)',
+    ar: 'وَجَّهْتُ وَجْهِيَ لِلَّذِي فَطَرَ السَّمٰوَاتِ وَالْأَرْضَ حَنِيفًا وَمَا أَنَا مِنَ الْمُشْرِكِينَ',
+    ok: 'Veccehtü vechiye lillezî fatares-semâvâti vel-arda hanîfen ve mâ ene minel-müşrikîn.',
+    meal: 'Yüzümü, hakka yönelerek, gökleri ve yeri yaratana çevirdim; ben ortak koşanlardan değilim.',
+  },
+  tahiyyat_safii: {
+    ad: 'Ettehiyyâtü (İbn Abbâs rivayeti)',
+    ar: 'التَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلَوَاتُ الطَّيِّبَاتُ لِلّٰهِ ۝ السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ ۝ السَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِينَ ۝ أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللّٰهِ',
+    ok: 'Ettehiyyâtül-mübârekâtüs-salevâtüt-tayyibâtü lillâh. Esselâmü aleyke eyyühen-nebiyyü ve rahmetullâhi ve berakâtüh. Esselâmü aleynâ ve alâ ibâdillâhis-sâlihîn. Eşhedü en lâ ilâhe illallâh, ve eşhedü enne Muhammeden rasûlullâh.',
+    meal: 'Mübarek selamlar, dualar ve güzel sözler Allah\'a mahsustur. Ey Peygamber! Allah\'ın selamı, rahmeti ve bereketi senin üzerine olsun. Selam bizim ve Allah\'ın salih kullarının üzerine olsun. Şahitlik ederim ki Allah\'tan başka ilah yoktur; yine şahitlik ederim ki Muhammed Allah\'ın elçisidir.',
+  },
+  tahiyyat_maliki: {
+    ad: 'Ettehiyyâtü (Hz. Ömer rivayeti)',
+    ar: 'التَّحِيَّاتُ لِلّٰهِ الزَّاكِيَاتُ لِلّٰهِ الطَّيِّبَاتُ الصَّلَوَاتُ لِلّٰهِ ۝ السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ ۝ السَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِينَ ۝ أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ',
+    ok: 'Ettehiyyâtü lillâh, ezzâkiyâtü lillâh, ettayyibâtüs-salevâtü lillâh. Esselâmü aleyke eyyühen-nebiyyü ve rahmetullâhi ve berakâtüh. Esselâmü aleynâ ve alâ ibâdillâhis-sâlihîn. Eşhedü en lâ ilâhe illallâh, ve eşhedü enne Muhammeden abdühû ve rasûlüh.',
+    meal: 'Selamlar Allah\'a, temiz ameller Allah\'a, güzel sözler ve dualar Allah\'a mahsustur. Ey Peygamber! Allah\'ın selamı, rahmeti ve bereketi senin üzerine olsun. Selam bizim ve Allah\'ın salih kullarının üzerine olsun. Şahitlik ederim ki Allah\'tan başka ilah yoktur; yine şahitlik ederim ki Muhammed O\'nun kulu ve elçisidir.',
+  },
   selam: { ad: 'Selâm', ar: 'السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ', ok: 'Esselâmü aleyküm ve rahmetullâh', meal: 'Allah\'ın selamı ve rahmeti üzerinize olsun.' },
   sehadet: {
     ad: 'Kelime-i şehâdet',
@@ -85,6 +100,15 @@ export const METIN = {
   },
   besmele: { ad: 'Besmele', ar: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ', ok: 'Bismillâhir-rahmânir-rahîm', meal: 'Rahmân ve Rahîm olan Allah\'ın adıyla.' },
 };
+
+// Mezhebe göre okunan metin: null = o adımda okunmaz
+const METIN_FARK = {
+  subhaneke: { safii: 'veccehtu', maliki: null },
+  euzu: { maliki: null },
+  celse: { hanefi: null },
+  tahiyyat: { safii: 'tahiyyat_safii', maliki: 'tahiyyat_maliki' },
+};
+export const metinSec = (k, mezhep) => { const f = METIN_FARK[k]; return f && mezhep in f ? f[mezhep] : k; };
 
 // ---------------------------------------------------------------------
 //  ABDEST · adımlar (Hanefî sırası; farklar notlarda)
@@ -199,6 +223,22 @@ export const ABDEST_BOZAN = {
   hanbeli: 'Ayrıca bozar: çok miktarda kan akması veya kusmak · karşı cinse şehvetle dokunmak · tenasül uzvuna elle dokunmak · deve eti yemek.',
 };
 
+// Gusül ve teyemmüm (kısa bilgi)
+export const GUSUL = {
+  genel: 'Gusül (boy abdesti), cünüplük, hayız ve nifas sonrasında bütün bedeni yıkamaktır.',
+  hanefi: '3 farz: ağza su vermek · burna su vermek · bütün bedeni kuru yer kalmadan yıkamak. Niyet sünnettir.',
+  safii: 'Niyet etmek ve bütün bedeni yıkamak farzdır. Ağza ve burna su vermek sünnettir.',
+  maliki: 'Niyet, bütün bedeni yıkamak, bedeni ovmak ve ara vermeden yıkamak farzlardandır. Ağza ve burna su vermek sünnettir.',
+  hanbeli: 'Niyet gerekir; ağız ve burun dahil bütün beden yıkanır.',
+};
+export const TEYEMMUM = {
+  genel: 'Teyemmüm, su bulunmadığında ya da kullanılamadığında temiz toprak cinsinden bir şeyle yapılır: niyet edilir, eller toprağa vurulup yüz meshedilir, sonra kollar meshedilir.',
+  hanefi: 'Ellerin toprağa iki kez vurulması gerekir: ilki yüz, ikincisi dirseklerle birlikte kollar için.',
+  safii: 'Ellerin toprağa iki kez vurulması gerekir: ilki yüz, ikincisi dirseklerle birlikte kollar için.',
+  maliki: 'İlk vuruş farz, ikincisi sünnettir.',
+  hanbeli: 'İlk vuruş farz, ikincisi sünnettir.',
+};
+
 // ---------------------------------------------------------------------
 //  NAMAZ · örnek: sabah namazının 2 rekâtlık farzı
 //  poz anahtarları mezhebe göre çözülür (bagli → mezhebin el duruşu)
@@ -232,19 +272,19 @@ export const NAMAZ = [
     },
   },
   {
-    baslik: '3. Elleri bağlamak ve Sübhâneke',
-    anlat: 'Sağ elini sol elinin üzerine koy ve içinden Sübhâneke duasını oku.',
+    baslik: '3. Kıyamda eller ve açılış duası',
+    anlat: 'Kıyamda ellerini mezhebine göre tut ve açılış (istiftah) duasını içinden oku. Hanefî ve Hanbelîler Sübhâneke okur.',
     metin: 'subhaneke', poz: [['bagli', 4]], adim: 'kiyam',
     not: {
-      hanefi: 'Erkekler ellerini göbek altında bağlar, kadınlar göğüs üzerinde. Sübhâneke okunur.',
+      hanefi: 'Erkekler sağ elini sol elinin üzerine koyup göbek altında bağlar, kadınlar göğüs üzerinde. Sübhâneke okunur.',
       safii: 'Eller göğsün altında, göbeğin üstünde bağlanır. Sübhâneke yerine "Veccehtü vechiye..." diye başlayan istiftah duası okunur.',
-      maliki: 'Mezhepte meşhur görüşe göre farz namazlarda eller yanlara salınır (bağlanmaz). Farzlarda iftitah duası okunmaz.',
-      hanbeli: 'Eller göbek altında bağlanır. Sübhâneke okunur.',
+      maliki: 'Mezhepte meşhur görüşe göre farz namazlarda eller yanlara salınır (bağlanmaz). Farzlarda açılış duası okunmaz.',
+      hanbeli: 'Eller göbek altında bağlanır (göğüs altında bağlanacağına dair görüş de vardır). Sübhâneke okunur.',
     },
   },
   {
     baslik: '4. Eûzü-Besmele ve Fâtiha',
-    anlat: 'Eûzü besmele çekip Fâtiha sûresini oku. Sonunda "Âmîn" de. Yalnız kılarken sabah namazında Fâtiha sesli de okunabilir.',
+    anlat: 'Kıraate başla ve Fâtiha sûresini oku. Sonunda "Âmîn" de. Yalnız kılarken sabah namazında Fâtiha sesli de okunabilir.',
     metin: 'fatiha', ek: 'euzu', poz: [['bagli', 5]], adim: 'kiraat',
     not: {
       hanefi: 'Fâtiha vaciptir. Cemaatle kılarken imamın arkasında Fâtiha okunmaz, dinlenir. Besmele ve âmîn gizli söylenir.',
@@ -267,7 +307,7 @@ export const NAMAZ = [
   {
     baslik: '6. Rükû',
     anlat: '"Allâhü ekber" diyerek eğil, ellerini dizlerine koy. Sırtın ve başın düz bir çizgide olsun. Üç kez rükû tesbihini söyle.',
-    metin: 'ruku', poz: [['bagli', 0.6], ['ruku', 3.4]], adim: 'ruku',
+    metin: 'ruku', poz: [['bagli', 0.8], ['ref', 0.9], ['ruku', 3.6]], adim: 'ruku',
     not: {
       hanefi: 'Rükû farzdır; tesbih sünnettir. Eller sadece iftitah tekbirinde kaldırılır.',
       safii: 'Rükûya giderken ve rükûdan kalkarken eller omuz hizasına kaldırılır (ref\'-i yedeyn).',
@@ -278,7 +318,7 @@ export const NAMAZ = [
   {
     baslik: '7. Rükûdan doğrulmak (kavme)',
     anlat: '"Semiallâhü limen hamideh" diyerek doğrul, dik durunca "Rabbenâ lekel-hamd" de. Bir an tam dik dur.',
-    metin: 'kavme', poz: [['ruku', 0.6], ['kiyam', 2.6]], adim: 'kavme',
+    metin: 'kavme', poz: [['ruku', 0.8], ['ref', 0.9], ['kiyam', 2.6]], adim: 'kavme',
     not: {
       hanefi: 'Tam doğrulup bir an durmak (ta\'dîl-i erkân) vaciptir. Cemaat sadece "Rabbenâ lekel-hamd" der.',
       safii: 'Kavme rükündür; imam, cemaat ve yalnız kılan ikisini de söyler.',
@@ -315,7 +355,7 @@ export const NAMAZ = [
   },
   {
     baslik: '11. İkinci rekât',
-    anlat: '"Allâhü ekber" diyerek ayağa kalk. Sübhâneke okunmaz; Eûzü-Besmele, Fâtiha ve bir sûre okunur. Ardından aynı şekilde rükû, kavme, iki secde yapılır.',
+    anlat: '"Allâhü ekber" diyerek ayağa kalk. Açılış duası tekrarlanmaz; Fâtiha ve bir sûre okunur. Ardından aynı şekilde rükû, kavme, iki secde yapılır.',
     poz: [['secde', 0.5], ['diz', 0.6], ['bagli', 2], ['ruku', 1.6], ['kiyam', 1.2], ['diz', 0.5], ['secde', 1.4], ['oturus', 1], ['secde', 1.4]], adim: 'ikinci',
     not: {
       hanefi: 'Doğrudan ayağa kalkılır.',
@@ -337,12 +377,12 @@ export const NAMAZ = [
   },
   {
     baslik: '13. Selâm',
-    anlat: 'Önce sağa, sonra sola başını çevirerek "Esselâmü aleyküm ve rahmetullâh" de. Namaz tamamlandı. Allah kabul etsin!',
+    anlat: 'Başını sağa çevirerek "Esselâmü aleyküm ve rahmetullâh" de; ardından sola selâm ver (Mâlikîlerde tek selâm yeterlidir). Namaz tamamlandı. Allah kabul etsin!',
     metin: 'selam', poz: [['oturus', 0.6], ['selam_sag', 1.6], ['selam_sol', 1.6], ['oturus', 1]], adim: 'selam',
     not: {
       hanefi: '"Selâm" sözüyle namazdan çıkmak vaciptir; iki tarafa verilir.',
       safii: 'Birinci selâm farz, ikincisi sünnettir.',
-      maliki: 'Tek selâm (sağa) farzdır.',
+      maliki: 'Tek selâm farzdır; "Esselâmü aleyküm" demek yeterlidir.',
       hanbeli: 'Farz namazda iki selâm da rükündür.',
     },
   },
@@ -375,10 +415,53 @@ export const REKAT_NOT = {
 };
 
 export const KAYNAKLAR = [
-  'Diyanet İşleri Başkanlığı, İlmihal I: İman ve İbadetler',
-  'Diyanet İşleri Başkanlığı, Namaz Hocası',
-  'Abdurrahman el-Cezîrî, el-Fıkh ale\'l-Mezâhibi\'l-Erbaa',
-  'Vehbe ez-Zuhaylî, el-Fıkhu\'l-İslâmî ve Edilletüh',
-  'Vakitler: Diyanet yöntemi açıları (imsak 18°, yatsı 17°) ve temkinler; yaklaşık değerlerdir.',
-  'Bu uygulama öğretim amaçlıdır. Sorularınız için: Diyanet Alo Fetva 190.',
+  'Kur\'an metinleri (Fâtiha, İhlâs, Bakara 201) yayımlanmış mushaf metniyle harf harf karşılaştırıldı.',
+  'Vakitler Diyanet yöntemiyle cihazında hesaplanır. İstanbul ve Ankara\'nın 2026-2027 resmî takviminden 7 günle karşılaştırıldı; fark en çok 2 dakikadır. Oruç ve namaz için resmî takvimi esas al.',
+  'Abdest ve gusül farkları, el bağlama ve imamın arkasında okuma konuları açık fetva ve ilmihal sayfalarıyla karşılaştırıldı. Diğer mezhep notları özet bilgidir ve henüz bir hoca tarafından gözden geçirilmedi.',
+  'Daha fazlası için: Diyanet İlmihali (I. cilt), Diyanet Namaz Hocası, TDV İslâm Ansiklopedisi, el-Cezîrî\'nin "Dört Mezhebe Göre İslâm Fıkhı", Vehbe ez-Zuhaylî\'nin "İslâm Fıkhı Ansiklopedisi".',
+  'Sorularını müftülüğe ya da Diyanet Alo Fetva 190 hattına sorabilirsin.',
 ];
+export const UZAKTAN_NOT = 'Bu bir provadır, namazın yerine geçmez. Din İşleri Yüksek Kurulu, imamla ona uyanların aynı mekânda bulunmasını şart koşar; internetten uzaktaki imama uyarak kılınan namaz geçerli sayılmaz. Vakit namazını ayrıca kıl.';
+
+// ---------------------------------------------------------------------
+//  BİRLİKTE NAMAZ · hareket hareket plan
+//  Herkes aynı planı üretir; imam yalnızca "kaçıncı hareket" bilgisini yollar.
+//  Hareketlerin duruşu her kişide kendi mezhebine göre çözülür.
+// ---------------------------------------------------------------------
+export const VAKIT_NAMAZI = { sabah: ['Sabah', 2], ogle: ['Öğle', 4], ikindi: ['İkindi', 4], aksam: ['Akşam', 3], yatsi: ['Yatsı', 4] };
+const TEKBIR = 'Allâhü ekber';
+export function namazPlani(vakit) {
+  const [ad, rekat] = VAKIT_NAMAZI[vakit] || VAKIT_NAMAZI.sabah, p = [];
+  const ekle = (rk, baslik, bilgi, poz, sure, o = {}) => p.push({ rekat: rk, baslik, bilgi, poz, sure, ...o });
+  ekle(1, 'Niyet', `Kıbleye dön ve ${ad.toLocaleLowerCase('tr')} namazının ${rekat} rekât farzına, imama uyarak niyet et.`, [['kiyam', 1]], 8, { adim: 'kiyam', soz: `${ad} namazının ${rekat} rekât farzı. Niyet edelim.` });
+  ekle(1, 'İftitah tekbiri', 'İmamla birlikte ellerini kaldır, tekbir al.', [['tekbir', 1.6], ['bagli', 1]], 4.5, { adim: 'tekbir', soz: TEKBIR, metin: ['tekbir'] });
+  for (let r = 1; r <= rekat; r++) {
+    const sure = r <= 2;
+    ekle(r, r === 1 ? 'Açılış duası ve kıraat' : `${r}. rekât: kıyam ve kıraat`, sure ? 'İmam Fâtiha ve bir sûre okur. Cemaatin ne okuyacağı mezhebe göre değişir.' : 'Farzların 3. ve 4. rekâtında yalnızca Fâtiha okunur.', [['bagli', 1]], r === 1 ? 22 : sure ? 18 : 12, { adim: 'kiraat', soz: r > 1 ? TEKBIR : '', metin: [...(r === 1 ? ['subhaneke'] : []), 'fatiha', ...(sure ? ['ihlas'] : [])] });
+    ekle(r, 'Rükû', 'Ellerini dizlerine koy, sırtını düz tut; üç kez rükû tesbihi söyle.', [['ref', 0.9], ['ruku', 1]], 7, { adim: 'ruku', soz: TEKBIR, metin: ['ruku'] });
+    ekle(r, 'Rükûdan doğrulmak', 'Tam doğrul ve bir an dik dur.', [['ref', 0.9], ['kiyam', 1]], 5, { adim: 'kavme', soz: 'Semiallâhü limen hamideh', metin: ['kavme'] });
+    ekle(r, 'Birinci secde', 'Dizlerini, ellerini, alnını ve burnunu yere koy; üç kez secde tesbihi söyle.', [['diz', 0.8], ['secde', 1]], 7, { adim: 'secde', soz: TEKBIR, metin: ['secde'] });
+    ekle(r, 'İki secde arası', 'Doğrulup kısa bir süre otur.', [['oturus', 1]], 4.5, { adim: 'celse', soz: TEKBIR, metin: ['celse'] });
+    ekle(r, 'İkinci secde', 'Tekrar secdeye var; üç kez secde tesbihi söyle.', [['secde', 1]], 7, { adim: 'secde', soz: TEKBIR, metin: ['secde'] });
+    if (r === 2 && rekat > 2) ekle(r, 'İlk oturuş', 'Yalnızca Ettehiyyâtü okunur, sonra ayağa kalkılır.', [['oturus', 1]], 14, { adim: 'ilkoturus', soz: TEKBIR, metin: ['tahiyyat'] });
+  }
+  ekle(rekat, 'Son oturuş', 'Ettehiyyâtü, salavat duaları ve Rabbenâ âtinâ okunur.', [['oturus', 1]], 26, { adim: 'oturus', soz: TEKBIR, metin: ['tahiyyat', 'salli', 'barik', 'rabbena'] });
+  ekle(rekat, 'Sağa selâm', 'Başını sağa çevir.', [['selam_sag', 1]], 4.5, { adim: 'selam', soz: 'Esselâmü aleyküm ve rahmetullâh', metin: ['selam'] });
+  ekle(rekat, 'Sola selâm', 'Başını sola çevir. Mâlikîlerde birinci selâm yeterlidir.', [['selam_sol', 1]], 4.5, { adim: 'selam', soz: 'Esselâmü aleyküm ve rahmetullâh', metin: ['selam'] });
+  return { ad, rekat, adimlar: p };
+}
+
+// İmama uyan kişinin farkları (birlikte namaz panelinde gösterilir)
+export const CEMAAT_NOT = {
+  kiraat: {
+    hanefi: 'İmama uyan kişi Fâtiha ve sûre okumaz, dinler.',
+    safii: 'İmama uyan kişi de Fâtiha\'yı içinden okur.',
+    maliki: 'Sesli okunan namazlarda imama uyan okumaz, dinler; sessiz okunanlarda okuması uygundur.',
+    hanbeli: 'Sesli okunan namazlarda imama uyan dinler; sessiz okunanlarda okuması uygundur.',
+  },
+  kavme: NAMAZ.find(a => a.adim === 'kavme').not,
+  ruku: NAMAZ.find(a => a.adim === 'ruku').not,
+  celse: NAMAZ.find(a => a.adim === 'celse').not,
+  oturus: NAMAZ.find(a => a.adim === 'oturus').not,
+  tekbir: NAMAZ.find(a => a.adim === 'tekbir').not,
+};

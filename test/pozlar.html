@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Pozlar</title><style>body{margin:0;background:#cbd5d0}</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three'; import { insan, POZ } from '../js/insan.js';
+const q = new URLSearchParams(location.search), adlar = (q.get('p') || Object.keys(POZ).join()).split(','), aci = +(q.get('a') ?? 0.7), tip = q.get('t') || 'takke';
+const n = Math.ceil(Math.sqrt(adlar.length * innerWidth / innerHeight)), m = Math.ceil(adlar.length / n), w = innerWidth / n, h = innerHeight / m;
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(innerWidth, innerHeight); r.setScissorTest(true); document.body.append(r.domElement);
+adlar.forEach((ad, i) => {
+  const s = new THREE.Scene(); s.background = new THREE.Color(0xcbd5d0); s.add(new THREE.HemisphereLight(0xffffff, 0x776655, 2)); const d = new THREE.DirectionalLight(0xffffff, 2); d.position.set(2, 4, 3); s.add(d);
+  const z = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), new THREE.MeshStandardMaterial({ color: 0x9c4a3c })); z.rotation.x = -Math.PI / 2; s.add(z);
+  const k = insan({ govde: tip === 'ortu' ? 0x7c3aed : 0xf3efe4, basTipi: tip, sakal: tip === 'ortu' ? null : 0x3a2a1e, bas: tip === 'ortu' ? 0xd8c8f8 : 0xffffff }); s.add(k.root); k.setPose(ad, true); k.update(1);
+  if (/^(otur|el_|agiz|burun|yuz|kol|bas_|kulak|boyun|ayak)/.test(ad)) { const t = new THREE.Mesh(new THREE.CylinderGeometry(.2, .2, .4), new THREE.MeshStandardMaterial({ color: 0x888888 })); t.position.set(0, .2, -.05); s.add(t); }
+  const uz = +(q.get('d') || 3), c = new THREE.PerspectiveCamera(38, w / h, .1, 20), yy = +(q.get('y') || (/kiyam|tekbir|bagli|ruku/.test(ad) ? .9 : .5)); c.position.set(Math.sin(aci) * uz, yy + uz * .22, Math.cos(aci) * uz); c.lookAt(0, yy, 0);
+  const x = (i % n) * w, y = innerHeight - (Math.floor(i / n) + 1) * h; r.setViewport(x, y, w, h); r.setScissor(x, y, w, h); r.render(s, c);
+  const e = document.createElement('div'); e.textContent = ad; e.style.cssText = `position:absolute;left:${x + 4}px;top:${innerHeight - y - h + 2}px;font:12px system-ui`; document.body.append(e);
+});
+</script>

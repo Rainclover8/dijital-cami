@@ -1,3 +1,6 @@
 {
-  "headers": [{ "source": "/(.*)", "headers": [{ "key": "Permissions-Policy", "value": "xr-spatial-tracking=(self), geolocation=(self)" }] }]
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "Permissions-Policy", "value": "xr-spatial-tracking=(self), geolocation=(self)" }] },
+    { "source": "/ses/(.*).m4a", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+  ]
 }

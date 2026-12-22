@@ -6,33 +6,35 @@ Meta Quest ve bilgisayar için WebXR ile yapılmış bir sanal cami. Derleme ad�
 
 ## Neler var
 
-- **Cami:** harim, mihrap, minber, kürsü, halı saflar, kubbe ve avize, revaklı avlu, şadırvan ve minareler.
-- **Abdest dersi:** şadırvanda, 10 adım. Rehber karakter her hareketi gösterir.
-- **Namaz dersi:** sabah namazının 2 rekâtlık farzı, 15 adım. Kıyam, tekbir, kıraat, rükû, kavme, secde, celse, oturuş ve selâm.
-- **Mezhepler:** Hanefî, Şâfiî, Mâlikî ve Hanbelî. Seçilen mezhebe göre her adımda not çıkar. Eğitmenin el bağlama, tekbir ve oturuş şekli de seçilen mezhebe göre değişir.
-- **Dualar:** Arapça metin, Türkçe okunuş ve meal birlikte gösterilir. Açıklamalar ve meal Türkçe sesli okunur.
-- **Kıble ve vakitler:** konum izniyle ya da şehir seçerek kıble açısı ve Kâbe'ye uzaklık. Namaz vakitleri Diyanet yöntemiyle (imsak 18°, yatsı 17°, temkinler) cihazda hesaplanır; değerler yaklaşıktır. Avludaki pusula kıble yönünü gösterir.
-- **Çevrimiçi cemaat:** aynı odadaki herkes avatarla görünür. Bir kişi imam olur, diğerleri saflara dizilir. İmam namazı başlatır; hareketler herkeste senkron oynar. Başörtülü avatarlar arkadaki kadınlar saflarına yerleşir. Ayrı oda için adresin sonuna `?oda=isim` eklenir.
+- **Cami:** harim, mihrap, minber, kürsü, halı saflar, kubbe, avlu, şadırvan ve minareler. Işık, seçilen şehrin namaz vaktine göre gündüz, akşam ya da gece olur.
+- **Abdest ve namaz dersi:** Rehber her hareketi gösterir. Gusül ve teyemmüm bilgisi de vardır.
+- **Baştan sona prova:** beş vaktin farzı, rehber imamla birlikte kendiliğinden ilerler.
+- **Mezhepler:** Hanefî, Şâfiî, Mâlikî, Hanbelî. Notlar, okunan dualar ve hareketler seçime göre değişir.
+- **Dualar:** Arapça metin, okunuş ve meal. Anlatım ve meal Türkçe seslidir.
+- **Kıble ve vakitler:** konumla ya da şehir seçerek. Vakitler Diyanet yöntemiyle cihazda hesaplanır, 1-2 dakika fark olabilir.
+- **Birlikte prova:** aynı odadakiler avatarla görünür, imamla birlikte hareket eder. Özel oda için adrese `?oda=isim` eklenir. Bu bir provadır: Din İşleri Yüksek Kurulu'na göre internetten uzaktaki imama uyularak kılınan namaz geçerli sayılmaz.
+- **Adlar:** hesap gerekmez. Uygunsuz adlar hem tarayıcıda hem sunucuda reddedilir (`js/ad.js`).
 
 ## Çalıştırma
 
 ```bash
 npm install
 npm run dev   # http://localhost:5173
+npm test
 ```
 
-`dev-server.mjs` statik dosyaları sunar ve `/api/cemaat` WebSocket aktarıcısını çalıştırır.
+`dev-server.mjs` statik dosyaları sunar ve `/api/cemaat` WebSocket aktarıcısını çalıştırır. `http://localhost:5173/?iwer=1` adresi Quest 3 öykünücüsüyle açılır.
 
 ## Yayın (Vercel)
 
 - `api/cemaat.js`, Vercel Functions üzerinde WebSocket olarak çalışır. Aktarıcı kodu `lib/relay.js` içindedir.
-- Vercel bağlantıları farklı fonksiyon örneklerine dağıtabilir. `REDIS_URL` ortam değişkeni tanımlanırsa mesajlar Redis pub/sub ile tüm örneklere iletilir (ör. Marketplace'ten Upstash Redis). Tanımlı değilse yalnızca aynı örneğe düşen kişiler birbirini görür.
+- Vercel bağlantıları farklı fonksiyon örneklerine dağıtabilir. `REDIS_URL` (ya da `KV_URL`) ortam değişkeni tanımlanırsa mesajlar Redis pub/sub ile tüm örneklere iletilir (ör. Marketplace'ten Upstash Redis). Tanımlı değilse yalnızca aynı örneğe düşen kişiler birbirini görür.
 - Fonksiyon süresi dolunca bağlantı kapanır (Hobby planında 300 sn). İstemci sessizce yeniden bağlanır.
+
+## Ses dosyaları
+
+`npm run ses`, `ses/` klasörünü macOS'un Yelda sesiyle üretir. Metin değişince yeniden çalıştırılır. Dosyası olmayan metinleri cihazın kendi Türkçe sesi okur.
 
 ## Kaynaklar
 
-- Diyanet İşleri Başkanlığı, *İlmihal I: İman ve İbadetler*; *Namaz Hocası*
-- Abdurrahman el-Cezîrî, *el-Fıkh ale'l-Mezâhibi'l-Erbaa*
-- Vehbe ez-Zuhaylî, *el-Fıkhu'l-İslâmî ve Edilletüh*
-
-Mezhep notları özettir; aynı mezhep içinde farklı görüşler ve özel durumlar olabilir. Uygulama öğretim amaçlıdır. Sorular için Diyanet Alo Fetva 190 hattı aranabilir.
+Kaynaklar uygulamadaki "Kaynaklar" sayfasındadır (`js/icerik.js`). Mezhep notları özettir ve henüz bir hoca tarafından gözden geçirilmemiştir. Uygulama öğretim amaçlıdır; sorular için Diyanet Alo Fetva 190 aranabilir.
